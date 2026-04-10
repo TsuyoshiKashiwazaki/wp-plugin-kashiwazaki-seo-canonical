@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>インストール・初期設定 - Kashiwazaki SEO Canonical マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">SEO Canonical</h2>
+        <span class="version">v1.0.0</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li class="active"><a href="setup.html">インストール・初期設定</a></li>
+        <li><a href="canonical-settings.html">詳細設定</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>インストール・初期設定</h1>
+    <p class="lead">Kashiwazaki SEO Canonical のインストール方法と、canonical URL管理に必要な基本設定を説明します。</p>
+
+    <h2>インストール手順</h2>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>WordPress管理画面から <strong>プラグイン &gt; 新規追加</strong> に移動し、「Kashiwazaki SEO Canonical」を検索します。または、プラグインのZIPファイルを <strong>プラグイン &gt; 新規追加 &gt; プラグインのアップロード</strong> からアップロードします。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「今すぐインストール」をクリックし、インストール完了後「有効化」をクリックします。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>管理画面の左メニューに「SEO Canonical」が追加されます。クリックして設定画面を開きます。</p>
+        </div>
+    </div>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/00-menu-location.png" alt="管理画面メニューの位置" class="lightbox-trigger">
+        <figcaption>管理画面の左メニューにプラグインが追加されます</figcaption>
+    </figure>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">ヒント</div>
+        <p>有効化直後から、デフォルト設定で自動canonical出力が開始されます。WordPress標準のcanonical出力は自動的に無効化されます。</p>
+    </div>
+
+    <h2>基本設定</h2>
+
+    <h3>HTTPS正規化</h3>
+    <p>HTTPS正規化を有効にすると、canonical URLが常にHTTPSスキームで出力されます。HTTPでアクセスされた場合でも、canonicalはHTTPSで統一されます。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:35%;">設定</th>
+                <th>説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>有効（推奨）</td>
+                <td>すべてのcanonical URLをHTTPSスキームで出力します。SSL証明書が導入されているサイトでは必ず有効にしてください。</td>
+            </tr>
+            <tr>
+                <td>無効</td>
+                <td>現在のアクセスプロトコルに基づいてcanonical URLを出力します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>HTTPS正規化を有効にする前に、サイトにSSL証明書が正しく導入されていることを確認してください。HTTPSでアクセスできない状態でこの設定を有効にすると、検索エンジンに誤ったcanonicalシグナルを送信する恐れがあります。</p>
+    </div>
+
+    <h3>www正規化</h3>
+    <p>www正規化を設定すると、canonical URLのwwwの有無を統一できます。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:35%;">設定</th>
+                <th>説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>wwwあり</td>
+                <td>canonical URLを <code>https://www.example.com/</code> 形式で出力します。</td>
+            </tr>
+            <tr>
+                <td>wwwなし</td>
+                <td>canonical URLを <code>https://example.com/</code> 形式で出力します。</td>
+            </tr>
+            <tr>
+                <td>自動（WordPressの設定に従う）</td>
+                <td>WordPress管理画面の「一般設定」で設定されているサイトURLに従います。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>www正規化の設定は、DNS設定やサーバーのリダイレクト設定と一致させることが重要です。canonical URLとサーバーの実際のリダイレクト先が一致していない場合、検索エンジンに混乱を与える可能性があります。</p>
+    </div>
+
+    <h3>ページネーション設定</h3>
+    <p>ページネーション（複数ページに分かれたコンテンツ）のcanonical URL処理を設定します。</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:35%;">設定</th>
+                <th>説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>親ページに統合（推奨）</td>
+                <td>2ページ目以降のcanonicalを1ページ目（親ページ）のURLに設定します。インデックスシグナルを親ページに集中させます。</td>
+            </tr>
+            <tr>
+                <td>各ページのURLを使用</td>
+                <td>各ページネーションページのURLをそのままcanonicalとして出力します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>競合canonical除去</h3>
+    <p>WordPress標準の <code>rel_canonical()</code> や他のSEOプラグインが出力するcanonicalタグを自動的に除去し、本プラグインの出力のみに統一します。</p>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">ヒント</div>
+        <p>この機能はデフォルトで有効になっています。Yoast SEO、Rank Math、All in One SEOなどの主要なSEOプラグインのcanonical出力に対応しています。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="index.html" class="prev">&laquo; 概要</a>
+        <a href="canonical-settings.html" class="next">詳細設定 &raquo;</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Canonical v1.0.0</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>

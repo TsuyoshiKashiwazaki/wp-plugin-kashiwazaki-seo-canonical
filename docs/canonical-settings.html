@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>詳細設定 - Kashiwazaki SEO Canonical マニュアル</title>
+    <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<button class="hamburger-btn" aria-label="メニュー">&#9776;</button>
+
+<nav class="sidebar">
+    <div class="sidebar-header">
+        <h2 style="color:#fff;">SEO Canonical</h2>
+        <span class="version">v1.0.0</span>
+        <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+    </div>
+    <ul>
+        <li><a href="index.html">概要</a></li>
+        <li><a href="setup.html">インストール・初期設定</a></li>
+        <li class="active"><a href="canonical-settings.html">詳細設定</a></li>
+        <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+    </ul>
+</nav>
+
+<main class="content">
+    <h1>詳細設定</h1>
+    <p class="lead">カスタムcanonical URLの設定方法、競合canonical除去の詳細、canonical URL一覧画面の使い方を解説します。</p>
+
+    <h2>カスタムcanonical URL</h2>
+
+    <p>投稿編集画面のメタボックスから、各投稿に対して個別のcanonical URLを設定できます。自動生成されるcanonical URLとは異なるURLを正規版として指定したい場合に使用します。</p>
+
+    <figure class="screenshot">
+        <img src="images/screenshots/02-canonical-detail.png" alt="Canonical設定" class="lightbox-trigger">
+        <figcaption>Canonical URLの設定画面</figcaption>
+    </figure>
+
+    <h3>カスタムcanonicalの設定手順</h3>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>投稿編集画面を開き、エディタ下部の「SEO Canonical」メタボックスを確認します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>「カスタムCanonical URL」フィールドに、正規版として指定したいURLを完全な形式（https://を含む）で入力します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>投稿を「更新」して変更を保存します。以降、この投稿のcanonicalタグには入力したURLが出力されます。</p>
+        </div>
+    </div>
+
+    <div class="callout callout-warning">
+        <div class="callout-title">注意</div>
+        <p>カスタムcanonical URLには、実際にアクセス可能なURLを入力してください。存在しないURLや誤ったURLを設定すると、検索エンジンに誤ったシグナルを送信する恐れがあります。</p>
+    </div>
+
+    <h3>カスタムcanonicalの利用例</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:35%;">ユースケース</th>
+                <th>説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>コンテンツの移行</td>
+                <td>旧ドメインから新ドメインへ移行する際、旧URLのcanonicalを新URLに設定して正規版を明示します。</td>
+            </tr>
+            <tr>
+                <td>シンジケーションコンテンツ</td>
+                <td>他サイトから配信されたコンテンツの場合、オリジナルの配信元URLをcanonicalに設定します。</td>
+            </tr>
+            <tr>
+                <td>パラメータ付きURL</td>
+                <td>トラッキングパラメータなどが付与されたURLの正規版として、パラメータなしのURLを設定します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>競合canonical除去の詳細</h2>
+
+    <p>本プラグインは <code>wp_head</code> のプライオリティ1でcanonicalタグを出力し、競合するcanonical出力を除去します。</p>
+
+    <h3>除去対象</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:35%;">対象</th>
+                <th>説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>WordPress標準</td>
+                <td><code>rel_canonical()</code> 関数による出力を <code>remove_action</code> で除去します。</td>
+            </tr>
+            <tr>
+                <td>Yoast SEO</td>
+                <td>Yoast SEOのcanonical出力フックを検出して除去します。</td>
+            </tr>
+            <tr>
+                <td>Rank Math</td>
+                <td>Rank Mathのcanonical出力フックを検出して除去します。</td>
+            </tr>
+            <tr>
+                <td>All in One SEO</td>
+                <td>All in One SEOのcanonical出力フックを検出して除去します。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="callout callout-note">
+        <div class="callout-title">補足</div>
+        <p>プライオリティ1で出力することにより、他のプラグインよりも先にcanonicalタグがHTML内に配置されます。検索エンジンは通常、最初に出現するcanonicalタグを優先的に認識します。</p>
+    </div>
+
+    <h2>Canonical URL一覧画面</h2>
+
+    <p>管理画面の「Canonical URL 一覧」画面では、サイト内のすべての投稿のcanonical URL設定を一覧で確認できます。</p>
+
+    <h3>一覧画面の機能</h3>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width:35%;">機能</th>
+                <th>説明</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>投稿一覧表示</td>
+                <td>すべての投稿とそのcanonical URLをリスト形式で表示します。</td>
+            </tr>
+            <tr>
+                <td>カスタムcanonical表示</td>
+                <td>カスタムcanonicalが設定されている投稿を視覚的に区別して表示します。</td>
+            </tr>
+            <tr>
+                <td>フィルタリング</td>
+                <td>投稿タイプやcanonical設定の有無でフィルタリングできます。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>canonical出力の仕組み</h2>
+
+    <p>プラグインがcanonical URLを決定する際の処理フローは以下のとおりです。</p>
+
+    <div class="step">
+        <span class="step-number">1</span>
+        <div class="step-body">
+            <p>投稿にカスタムcanonical URLが設定されているか確認します。設定されている場合はそのURLを使用します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">2</span>
+        <div class="step-body">
+            <p>カスタムcanonicalが未設定の場合、投稿のパーマリンクを基にcanonical URLを自動生成します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">3</span>
+        <div class="step-body">
+            <p>HTTPS正規化とwww正規化の設定に基づいて、URLのスキームとホスト名を正規化します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">4</span>
+        <div class="step-body">
+            <p>ページネーションページの場合、設定に応じて親ページのURLに変換するか、現在のページURLをそのまま使用します。</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <span class="step-number">5</span>
+        <div class="step-body">
+            <p>最終的なcanonical URLを <code>&lt;link rel="canonical"&gt;</code> タグとして <code>wp_head</code> に出力します。</p>
+        </div>
+    </div>
+
+    <p>出力されるHTMLの例:</p>
+    <pre><code>&lt;link rel="canonical" href="https://example.com/sample-post/" /&gt;</code></pre>
+
+    <div class="callout callout-tip">
+        <div class="callout-title">ヒント</div>
+        <p>canonical URLの出力結果は、ブラウザの「ページのソースを表示」機能で <code>&lt;head&gt;</code> セクション内を確認してください。<code>&lt;link rel="canonical"&gt;</code> が正しく出力されていることを確認できます。</p>
+    </div>
+
+    <nav class="page-nav">
+        <a href="setup.html" class="prev">&laquo; インストール・初期設定</a>
+        <a href="troubleshooting.html" class="next">トラブルシューティング &raquo;</a>
+    </nav>
+
+    <footer class="manual-footer">
+        <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛（Tsuyoshi Kashiwazaki）</a></p>
+        <p>プラグイン: Kashiwazaki SEO Canonical v1.0.0</p>
+    </footer>
+</main>
+
+<div class="lightbox"></div>
+<script src="js/manual.js?v=1"></script>
+</body>
+</html>
